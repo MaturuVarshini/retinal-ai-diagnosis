@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Prediction History</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef2f7;
+}
+
+.container{
+width:900px;
+margin:auto;
+margin-top:40px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-bottom:20px;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+text-align:center;
+}
+
+th{
+background:#f1f5fb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2><b>Patient Prediction History</b></h2>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Refractive Error</th>
+<th>Vision Type</th>
+<th>Confidence</th>
+</tr>
+
+{% for r in data %}
+
+<tr>
+
+<td>{{r.date}}</td>
+<td>{{r.prediction}}</td>
+<td>{{r.vision}}</td>
+<td>{{r.confidence}}%</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h3>Vision Progress Chart</h3>
+
+<canvas id="chart" width="400" height="200"></canvas>
+
+<script>
+
+var dates = JSON.parse('{{ dates | tojson | safe }}');
+var values = JSON.parse('{{ values | tojson | safe }}');
+
+var ctx = document.getElementById("chart");
+
+new Chart(ctx,{
+type:"line",
+data:{
+labels:dates,
+datasets:[{
+label:"Refractive Error Progress",
+data:values,
+borderColor:"blue",
+fill:false
+}]
+}
+});
+
+</script>
+
+<br>
+
+<a href="/">Back to Home</a>
+
+</div>
+
+</body>
+
+</html>

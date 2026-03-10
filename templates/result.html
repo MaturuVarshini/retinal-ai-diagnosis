@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Eye Examination Report</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+<style>
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:#eef2f7;
+margin:0;
+padding:40px;
+display:flex;
+justify-content:center;
+}
+
+.container{
+background:white;
+width:800px;
+padding:30px;
+border-radius:12px;
+box-shadow:0px 6px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+color:#1b3f8b;
+margin-bottom:30px;
+}
+
+.report-box{
+background:#f4f6fb;
+padding:15px;
+border-left:4px solid #1b3f8b;
+margin-bottom:12px;
+border-radius:6px;
+}
+
+.label{
+font-weight:bold;
+}
+
+.value{
+color:#1b3f8b;
+font-weight:bold;
+}
+
+.images{
+display:flex;
+justify-content:center;
+gap:60px;
+margin-top:30px;
+}
+
+.image-card{
+text-align:center;
+}
+
+.image-card img{
+width:260px;
+border-radius:10px;
+box-shadow:0px 5px 18px rgba(0,0,0,0.25);
+margin-top:10px;
+}
+
+.tips{
+background:#f4f6fb;
+padding:15px;
+margin-top:30px;
+border-radius:6px;
+}
+
+button{
+background:#1b3f8b;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#163273;
+}
+
+.actions{
+text-align:center;
+margin-top:20px;
+}
+
+a{
+color:#1b3f8b;
+text-decoration:none;
+margin-left:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI Eye Examination Report</h2>
+
+<div class="report-box">
+<span class="label">Predicted Refractive Error:</span>
+<span class="value">{{prediction}}</span>
+</div>
+
+<div class="report-box">
+<span class="label">Vision Type:</span>
+<span class="value">{{vision}}</span>
+</div>
+
+<div class="report-box">
+<span class="label">Confidence Score:</span>
+<span class="value">{{confidence}}%</span>
+</div>
+
+<div class="report-box">
+<span class="label">Risk Level:</span>
+<span style="color:green;font-weight:bold;">Low Risk</span>
+</div>
+
+<div class="report-box">
+<span class="label">Image Quality:</span>
+Good Quality
+</div>
+
+<div class="report-box">
+<span class="label">Doctor Recommendation:</span>
+<br>
+Corrective glasses may help improve vision.
+</div>
+
+
+<!-- IMAGE SECTION -->
+
+<div class="images">
+
+<div class="image-card">
+<h4>Uploaded Retinal Image</h4>
+<img src="{{ url_for('static', filename='uploads/' + image) }}">
+</div>
+
+<div class="image-card">
+<h4>Grad-CAM Visualization</h4>
+<img src="{{ url_for('static', filename='gradcam/' + gradcam) }}">
+</div>
+
+</div>
+
+
+<div class="tips">
+
+<h3>Eye Health Tips</h3>
+
+<ul>
+<li>Maintain a balanced diet rich in Vitamin A.</li>
+<li>Limit continuous screen usage.</li>
+<li>Take regular breaks while reading or working.</li>
+</ul>
+
+</div>
+
+
+<div class="actions">
+
+<a href="/report/{{prediction}}/{{vision}}/{{gradcam}}">
+<button>Download Medical Report</button>
+</a>
+
+<br><br>
+
+<a href="/">Upload Another Image</a> |
+<a href="/history">View History</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
